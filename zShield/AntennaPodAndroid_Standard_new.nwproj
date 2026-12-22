@@ -1,9 +1,11 @@
 <?xml version="1.0"?>
-<nw version="n69" generator="3.29.1">
+<nw version="n73" generator="3.33.1">
 	<platform type="android">
 		<sdk>/Users/mohammedtausif.warsi/Library/Android/sdk/ndk/28.2.13676358</sdk>
-		<apkIntegrity>0</apkIntegrity>
-		<apkIntegrityV2PublicKeys/>
+		<androidSignatureVerification enabled="false">
+			<checkAllSignatures>false</checkAllSignatures>
+			<publicKeys/>
+		</androidSignatureVerification>
 		<crossCheckingDllsEnabled>false</crossCheckingDllsEnabled>
 		<crossCheckingDlls/>
 		<packExecutable>true</packExecutable>
@@ -44,12 +46,15 @@
 		<inhibitWarnings>true</inhibitWarnings>
 		<executeUpdateBinary>true</executeUpdateBinary>
 		<hybrid>false</hybrid>
+		<resourceEncryption>false</resourceEncryption>
+		<hybridAppType>0</hybridAppType>
 		<useProtectionSeed>false</useProtectionSeed>
 		<protectionSeed>0</protectionSeed>
 		<useProtectionSettingsSeed>default</useProtectionSettingsSeed>
 		<protectionSettingsSeed>0</protectionSettingsSeed>
 		<tamperCorruptStackWeight>1</tamperCorruptStackWeight>
 		<tamperCorruptStateWeight>0</tamperCorruptStateWeight>
+		<tamperCorruptDataWeight>0</tamperCorruptDataWeight>
 		<callbackVersion>1</callbackVersion>
 		<callbackReporting>false</callbackReporting>
 		<internalLinker>false</internalLinker>
@@ -308,18 +313,18 @@
 			</rootDetection>
 		</group>
 		<dcp enabled="true">
-			<originalInput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/debug/app-free-debug.apk</originalInput>
+			<originalInput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/release/app-free-release.apk</originalInput>
 			<javaHome>/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home</javaHome>
 			<androidBuildTools>/Users/mohammedtausif.warsi/Library/Android/sdk/build-tools/36.0.0</androidBuildTools>
 			<sonameBase/>
-			<extraArgs>--disable-auto-include --disable-auto-exclude --disable-asset-auto-include --include-asset assets/**.cer --include-asset assets/**.bks --include-asset assets/**.properties --include-asset assets/**.json --exclude-file rules/exclude_classes.txt --include-file rules/include_classes.txt --encrypt-dex-file rules/encrypt_classes.txt</extraArgs>
-			<signingArgs>--ks-key-alias &apos;key0&apos; --key-pass &apos;pass:password&apos; --ks-pass &apos;pass:password&apos; --ks &apos;/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/zShield/mykeystore.keystore&apos;</signingArgs>
-			<buildSystem>ndk-build</buildSystem>
-			<zDefend>
-				<sdk/>
-				<smash>true</smash>
-				<inject>false</inject>
-			</zDefend>
+			<extraArgs>--disable-auto-include --disable-auto-exclude --disable-asset-auto-include --include-asset assets/**.cer --include-asset assets/**.bks --include-asset assets/**.properties --include-asset assets/**.json --exclude-file rules/exclude_classes.txt --include-file rules/include_classes.txt --encrypt-dex-file rules/encrypt_classes.txt --force-include-startup --mapping-file &apos;/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/mapping/freeRelease/mapping.txt&apos;</extraArgs>
+			<signingInfo>
+				<keyStorePath>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/zShield/mykeystore.keystore</keyStorePath>
+				<keyStorePassword>password</keyStorePassword>
+				<keyAlias>key0</keyAlias>
+				<keyPassword>password</keyPassword>
+			</signingInfo>
+			<buildSystem>makefile</buildSystem>
 			<features>
 				<javaStringEncryption enabled="false">
 					<excludePattern>android.**</excludePattern>
@@ -333,10 +338,16 @@
 			</features>
 			<target>arm64-v8a</target>
 			<target>armeabi-v7a</target>
-			<analysisOutput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/debug/app-free-debug-analysis.apk</analysisOutput>
-			<profilingOutput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/debug/app-free-debug-profiling.apk</profilingOutput>
-			<protectionOutput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/debug/app-free-debug-protected.apk</protectionOutput>
+			<analysisOutput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/release/app-free-release-analysis.apk</analysisOutput>
+			<profilingOutput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/release/app-free-release-profiling.apk</profilingOutput>
+			<protectionOutput>/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/app/build/outputs/apk/free/release/app-free-release-protected.apk</protectionOutput>
 		</dcp>
+		<zDefend>
+			<sdk/>
+			<smash>true</smash>
+			<inject>false</inject>
+			<saveDebugArtifacts>true</saveDebugArtifacts>
+		</zDefend>
 	</platform>
 </nw>
 
