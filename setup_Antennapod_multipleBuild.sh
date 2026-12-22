@@ -18,7 +18,7 @@ ZDEFEND_ZSHIELD_VERSION="3_31"
 #ZSHIELD_PATH="/Applications/zShield_3_30.app"
 ZSHIELD_PATH="/Applications/zShield_3_33_1.app"
 # only enabled Signature Verification for running in pcloudy
-ZSHIELD_SV=true
+ZSHIELD_SV=false
 
 CONFIG_JARS=(
 	"/Users/mohammedtausif.warsi/Projects/zDefend/5_11_103_21Dec2026/config_sdk_5.11.103.jar"
@@ -121,15 +121,15 @@ do
 	if $ZSHIELD; then
 		if $ZSHIELD_SV; then
 			XML_FILE="/Users/mohammedtausif.warsi/Projects/zDefend/AntennaPod/AntennaPodGitZDefend/AntennaPod/zShield/AntennaPodAndroid_Standard_new_SV.nwproj"
-			ABSOLUTE_APK_PATH="${ANTENNAPOD_DIR}/app/build/outputs/apk/free/debug/app-free-release.apk"	
+			ABSOLUTE_APK_PATH="${ANTENNAPOD_DIR}/app/build/outputs/apk/free/release/app-free-release.apk"	
 			TMP_DIR=$(mktemp -d)
 			echo "Exporting signing certificate from keystore... V2 Signature , upgrading minSDK 24 , V1 Signature not supported"
 			
 			# Export the signing certificate directly from the keystore (DER format)
-			keytool -exportcert \
 				#-keystore "/Users/mohammedtausif.warsi/.android/debug.keystore" \
 				#-alias androiddebugkey \
 				#-storepass android \
+			keytool -exportcert \
 				-keystore "${ANTENNAPOD_DIR}/zShield/mykeystore.keystore" \
 				-alias key0 \
 				-storepass password \
@@ -198,15 +198,19 @@ do
 		if $NO_THREAT_REPORTING; then
 			NO_THREAT_REP="_tr"
 		fi
+		ZSHIELD_SIGN_VERIFY=""
+		if $ZSHIELD_SV; then
+			ZSHIELD_SIGN_VERIFY="_SV"
+		fi
 		ZSHIELD_VERSION=$(${ZSHIELD_PATH}/Contents/MacOS/scp-tool --version 2>&1 | grep -m 1 -oE '[0-9]+\.[0-9]+\.[0-9]+' | tr '.' '_')
 		echo "Extracted version: $ZSHIELD_VERSION"
 		if $PCLOUDY_QA; then
 			pwd
-			echo "cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/release/app-free-release-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_P_zS_${ZSHIELD_VERSION}.apk"
-			cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/release/app-free-release-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_P_zS_${ZSHIELD_VERSION}.apk
+			echo "cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/release/app-free-release-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_P_zS_${ZSHIELD_VERSION}${ZSHIELD_SIGN_VERIFY}.apk"
+			cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/release/app-free-release-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_P_zS_${ZSHIELD_VERSION}${ZSHIELD_SIGN_VERIFY}.apk
 		else
-			echo "cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/debug/app-free-debug-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_S_zS_${ZSHIELD_VERSION}.apk"
-			cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/debug/app-free-debug-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_S_zS_${ZSHIELD_VERSION}.apk
+			echo "cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/debug/app-free-debug-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_S_zS_${ZSHIELD_VERSION}${ZSHIELD_SIGN_VERIFY}.apk"
+			cp $ANTENNAPOD_DIR/app/build/outputs/apk/free/debug/app-free-debug-protected.apk ${CURRENT_DIR}/../antennapod-pr_${SDK_VERSION}_${ZDEFEND_ZSHIELD_VERSION}_${RULE_ENV}${FORCED_OFFLINE}${QUICKMALWARE}${SECURED}${LOCKED_OTA}${NO_THREAT_REP}_S_zS_${ZSHIELD_VERSION}${ZSHIELD_SIGN_VERIFY}.apk
 		fi
 	fi
 	echo "Finished processing $SDK_VERSION"
